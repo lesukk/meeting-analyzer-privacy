@@ -17,30 +17,32 @@
 <body>
 <main>
   <h1>Meeting Analyzer Recorder - Privacy Policy</h1>
-  <p class="muted">Chrome extension published by Pecode Software for its own team. Last updated 17 November 2026.</p>
+  <p class="muted">Chrome extension published by Pecode Software for its own team. Last updated 27 December 2026.</p>
 
-  <p>Meeting Analyzer Recorder records the Google Meet call open in the current Chrome tab and sends the recording to the team's own Meeting Analyzer server, where a transcript and meeting notes are produced. The extension is private to the <code>pecodesoftware.com</code> domain and is used by the company's employees on their work accounts.</p>
+  <p>Meeting Analyzer Recorder records the Google Meet, Zoom or Microsoft Teams call open in the current Chrome tab and sends the recording to the team's own Meeting Analyzer server, where a transcript and meeting notes are produced. The extension is private to the <code>pecodesoftware.com</code> domain and is used by the company's employees on their work accounts.</p>
 
   <h2>What the extension handles</h2>
   <ul>
-    <li><strong>The call's audio</strong>, and its video when the person turns "Record video" on. Recording is always started by the person with one click and is shown by a red badge and, unless the person turns it off in Options, a small pill in the call tab with a red dot, the time recorded and "Recording".</li>
-    <li><strong>Participant names and who is speaking</strong>, read from the Meet page only while the person is in a meeting and recording, so the transcript can say who said what.</li>
-    <li><strong>The meeting's title and Meet address</strong>, to file the recording under the right meeting.</li>
-    <li><strong>The person's own name and work email</strong>, and a sign-in token for the team's server, so the recording is filed under the right account. The token is stored in the extension's local storage, never written to its diagnostics log, and never sent anywhere but the team's server.</li>
+    <li><strong>The call's audio</strong>, and its video when the person turns "Record video" on. Recording is always started by the person, with one click or the keyboard shortcut, and is shown by a red badge and, unless the person turns it off in Options, a small pill in the call tab with a red dot, the time recorded and "Recording".</li>
+    <li><strong>Participant names and who is speaking</strong>, read from the call's page only while the person is in the meeting, so the transcript can say who said what. Zoom and Teams pages are read only after the person has allowed them.</li>
+    <li><strong>The meeting's title and its Meet, Zoom or Teams address</strong> (without a Zoom passcode), to file the recording under the right meeting.</li>
+    <li><strong>Marks and notes</strong> the person makes in the recorder's own bar during a call, so they appear beside the transcript.</li>
+    <li><strong>The person's own name and work email</strong>, and a sign-in token for the team's server, so the recording is filed under the right account. The token is stored in the extension's local storage, never written to its diagnostics log, and never sent anywhere but the address the person signed in to.</li>
   </ul>
 
   <h2>Where the data goes</h2>
   <ul>
-    <li>Recordings go to <strong>one server only</strong>: the team's own Meeting Analyzer server (<code>ingest.pecode-meet.com</code>), over HTTPS, or to the same application running on the owner's own computer (<code>127.0.0.1</code>). Nothing is sent to any third party, and no outside AI service is used: transcription and notes run on the team's own hardware.</li>
+    <li>Recordings go to the team's own Meeting Analyzer server (<code>ingest.pecode-meet.com</code>), over HTTPS, or to the same application running on the owner's own computer (<code>127.0.0.1</code>). No outside AI service is used: transcription and notes run on the team's own hardware.</li>
+    <li><strong>While that server is off</strong>, the team's own Cloudflare service at the same address takes the recording and keeps it on the company's own Google Drive: the sound, the video if it is on, the title, the participant names, who spoke when, and the person's marks and notes. When the server is back, it imports the recording from there. The files stay on that Drive until then and for up to 30 days after. They are not shared with anyone on Drive, and a waiting recording is shown only to the person who made it.</li>
     <li>When video is recorded, the video file is stored on the company's own Google Drive, attached to the meeting it belongs to.</li>
-    <li>If the server cannot be reached, the recording is saved to the person's Downloads folder instead, so it is not lost; nothing is sent elsewhere.</li>
+    <li>If neither the server nor the company's Google Drive can take the recording, its sound is saved to the person's Downloads folder instead, so it is not lost.</li>
   </ul>
 
   <h2>What the extension does not do</h2>
   <ul>
-    <li>It does not sell, share or transfer data to third parties.</li>
+    <li>It does not sell data or share it with third parties. Cloudflare and Google Drive are used only as the company's own services, as described above.</li>
     <li>It does not use data for advertising, analytics, profiling or any purpose unrelated to producing the meeting's transcript and notes.</li>
-    <li>It does not read the Meet chat, other tabs, browsing history or any page other than the Meet call being recorded.</li>
+    <li>It does not read the call's chat messages, the content of other tabs, or browsing history. When the team has the recording notice switched on, the extension writes that one line into the call's chat.</li>
     <li>It does not run any code fetched from the internet; every script ships inside the extension package.</li>
   </ul>
 
@@ -49,17 +51,18 @@
 
   <h2>Permissions, in plain words</h2>
   <ul>
-    <li><code>tabCapture</code> and <code>offscreen</code>: capture the Meet tab's sound (and picture, with video on).</li>
+    <li><code>tabCapture</code> and <code>offscreen</code>: capture the call tab's sound (and picture, with video on).</li>
     <li><code>storage</code>: settings, the sign-in token and the state of a recording in progress.</li>
-    <li><code>notifications</code>: says when a recording is saved, when a sign-in is needed again, and when the microphone is silent.</li>
-    <li><code>downloads</code>: the fallback save to Downloads when the server is unreachable.</li>
+    <li><code>notifications</code>: says when a recording is saved, when a sign-in is needed again, and when the microphone is silent or missing.</li>
+    <li><code>downloads</code>: the fallback save to Downloads when neither the server nor the company's Google Drive can take the recording.</li>
     <li><code>alarms</code>: checks whether a finished meeting's transcript is ready; ends a sign-in that waits too long.</li>
-    <li><code>tabs</code> and <code>scripting</code>: find the open Meet tabs and put the page reader into a Meet tab that was already open when the extension was installed.</li>
+    <li><code>tabs</code> and <code>scripting</code>: find the open call tabs, and put the page reader into Zoom and Teams calls the person has allowed and into a call tab that was already open when the extension was installed or updated.</li>
     <li>Host permissions: <code>meet.google.com</code>, the team's two server hosts, and <code>127.0.0.1</code> for the owner's own computer.</li>
+    <li>Asked for only when needed, never at install: the Zoom and Teams sites, when the person switches one of them on; another server's address, when the person signs in to one; and cookie access, as described under Signing in.</li>
   </ul>
 
   <h2>Retention and control</h2>
-  <p>Recordings, transcripts and notes are kept on the company's own server and Drive under the company's control. A meeting can be deleted by its owner or a team admin from the Meeting Analyzer app; deleted meetings wait in a recycle area for 30 days and are then removed. A person can sign the recorder out at any time from its Options page or revoke it from the web app's Settings; recording stops immediately.</p>
+  <p>Recordings, transcripts and notes are kept on the company's own server and Drive under the company's control. A meeting can be deleted by its owner or a team admin from the Meeting Analyzer app; deleted meetings wait in a recycle area for 30 days and are then removed. A person can sign the recorder out at any time from its Options page or revoke it from the web app's Settings. A recording that is running when the person signs out is still finished and sent; after a revoke the server takes nothing more from that recorder.</p>
 
   <h2>Contact</h2>
   <p>Questions about this policy: <a href="mailto:alex_basaraba@pecodesoftware.com">alex_basaraba@pecodesoftware.com</a>.</p>
